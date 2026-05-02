@@ -1,4 +1,4 @@
-# Goddess Routine
+# oddess Routine
 
 A cute, sane, adaptable routine focused on feeling stronger, more toned, more held, and more embodied — not punishment, not scale-brain, not gym-bro sludge.
 
