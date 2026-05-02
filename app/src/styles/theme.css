@@ -1,0 +1,45 @@
+@import url('https://fonts.bunny.net/css?family=inter:400,500,600|cormorant:400,400i,500,600');
+
+:root {
+  --bg: #1a1520;
+  --surface: #261d2e;
+  --text: #f0e7ed;
+  --text-muted: #b8a8b8;
+  --accent: #c8a8d8;
+  --green: #8fa88a;
+  --yellow: #d4a574;
+  --red: #c89090;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+h1, h2, .display {
+  font-family: 'Cormorant', Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+button {
+  cursor: pointer;
+}
