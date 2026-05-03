@@ -6,6 +6,7 @@ import { Log } from './screens/Log'
 import { Progress } from './screens/Progress'
 import { Settings } from './screens/Settings'
 import { EditRoutine } from './screens/EditRoutine'
+import { seedQuestDefinitions } from './db/hooks'
 
 // Toast context — screens call showToast(msg) to surface brief messages
 interface ToastCtx {
@@ -138,6 +139,8 @@ export function App() {
     if ('storage' in navigator && 'persist' in navigator.storage) {
       navigator.storage.persist()
     }
+
+    void seedQuestDefinitions()
   }, [])
 
   const isEditRoute = location.startsWith('/routine/edit/')

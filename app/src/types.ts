@@ -73,3 +73,94 @@ export interface TimerPreset {
   label: string
   seconds: number
 }
+
+export type QuestCategory =
+  | 'meds'
+  | 'hydration'
+  | 'mobility'
+  | 'walk'
+  | 'meal'
+  | 'hygiene'
+  | 'care'
+  | 'rest'
+  | 'movement'
+  | 'chore'
+
+export type ActionCategory = QuestCategory
+
+export type ActionIntensity = 'tiny' | 'standard' | 'big' | 'recovery'
+
+export type ActionSource = 'quick-log' | 'quest' | 'guidance' | 'legacy-migration'
+
+export interface QuestDefinition {
+  id: string
+  title: string
+  category: QuestCategory
+  description: string
+  suggestedXp: number
+  defaultIntensity: ActionIntensity
+  tags: string[]
+  active: boolean
+  sortOrder: number
+  createdAt: number
+  updatedAt: number
+}
+
+export interface ActionLogEntry {
+  id: string
+  date: string
+  category: ActionCategory
+  title: string
+  note?: string
+  questId?: string
+  intensity: ActionIntensity
+  xpAwarded: number
+  source: ActionSource
+  tags: string[]
+  completedAt: number
+  createdAt: number
+}
+
+export type XPEventReason = 'tiny-action' | 'completed-action' | 'big-action' | 'intentional-rest' | 'return-bonus'
+
+export interface XPEvent {
+  id: string
+  date: string
+  amount: number
+  reason: XPEventReason
+  actionLogId?: string
+  occurredAt: number
+  createdAt: number
+}
+
+export interface ResilientStreakState {
+  currentStreak: number
+  longestStreak: number
+  lastActiveDate?: string
+  lastGraceDate?: string
+  returnCount: number
+  updatedAt: number
+}
+
+export interface GuidanceSuggestion {
+  id: string
+  date: string
+  title: string
+  note?: string
+  questId?: string
+  category?: QuestCategory
+  status: 'available' | 'done' | 'skipped' | 'moved'
+  createdAt: number
+  updatedAt: number
+}
+
+export interface LogActionInput {
+  date: string
+  category: ActionCategory
+  title: string
+  note?: string
+  questId?: string
+  intensity?: ActionIntensity
+  source?: ActionSource
+  tags?: string[]
+}
